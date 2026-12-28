@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rona Florist — Buket, Box, Vas & Bunga Papan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #f3cbb6;
+      --bg-soft: rgba(242, 194, 170, 0.78);
+      --bg-card: rgba(255, 251, 248, 0.94);
+      --ink: #231e1b;
+      --muted: #5c4d44;
+      --btn-dark: #26211e;
+      --line: #dfbaa6;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+      --shadow: 0 14px 36px rgba(35, 30, 27, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(255, 244, 236, 0.75) 0%, rgba(242, 182, 152, 0.45) 32%, transparent 60%),
+        radial-gradient(circle at 84% 24%, rgba(255, 224, 204, 0.65) 0%, rgba(224, 156, 126, 0.35) 34%, transparent 62%),
+        linear-gradient(135deg, #f5ceb8 0%, #e7b195 50%, #f1c4ab 100%);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.98) 1.6px, transparent 2.2px),
+        radial-gradient(circle, rgba(255, 236, 198, 0.95) 1.5px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.75) 1px, transparent 1.8px),
+        linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.34) 48%, rgba(255, 235, 218, 0.16) 55%, transparent 70%);
+      background-size: 120px 120px, 175px 175px, 85px 85px, 100% 100%;
+      background-position: 0 0, 50px 38px, 22px 70px, 0 0;
+      animation: bgGlitterShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes bgGlitterShift {
+      0% { opacity: 0.85; background-position: 0 0, 50px 38px, 22px 70px, 0 0; }
+      100% { opacity: 1; background-position: 20px -16px, 34px 56px, 8px 54px, 0 0; }
+    }
+    header.topbar, .welcome-ticker, section, footer { position: relative; z-index: 1; }
+    .serif { font-family: "Playfair Display", Georgia, serif; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 203, 180, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 250, 246, 0.85);
+      border: 1px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .order-count-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      margin-left: 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 251, 248, 0.22);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .welcome-ticker {
+      position: relative;
+      background: linear-gradient(90deg, #fceee5 0%, #fff7f1 50%, #fceee5 100%);
+      border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 4px 14px rgba(145, 86, 62, 0.08);
+      overflow: hidden;
+      padding: 9px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, black 6%, black 94%, transparent 100%);
+    }
+    .welcome-ticker::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
+      transform: translateX(-100%);
+      animation: tickerShimmer 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes tickerShimmer {
+      0% { transform: translateX(-100%); }
+      55%, 100% { transform: translateX(120%); }
+    }
+    .welcome-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ronaTickerScroll 26s linear infinite;
+    }
+    .welcome-ticker:hover .welcome-ticker-track {
+      animation-play-state: paused;
+    }
+    .welcome-ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding-right: 26px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      color: #5c493e;
+      white-space: nowrap;
+    }
+    .welcome-ticker-brand {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+    .welcome-ticker-flower {
+      color: #c27d62;
+      font-size: 0.85rem;
+      display: inline-block;
+      animation: tickerFlowerPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes tickerFlowerPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.78; }
+      50% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+    }
+    @keyframes ronaTickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-ticker-track, .welcome-ticker::after, .welcome-ticker-flower { animation: none; }
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-dark {
+      background: linear-gradient(180deg, #3c342f 0%, #231e1b 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(35, 30, 27, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .btn-dark:hover { background: linear-gradient(180deg, #2e2723 0%, #14110f 100%); }
+    .btn-outline {
+      background: rgba(255, 250, 246, 0.9);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-outline:hover { border-color: #c99d85; }
+    .btn-pesan-sekarang {
+      width: 100%;
+      margin-top: 8px;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: linear-gradient(180deg, #3c342f 0%, #231e1b 100%);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(35, 30, 27, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+    .btn-pesan-sekarang:hover { background: linear-gradient(180deg, #2e2723 0%, #14110f 100%); }
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 56px 24px 68px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 251, 248, 0.92);
+      border: 1px solid var(--line);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #789262; }
+    .hero h1 { font-size: clamp(2.2rem, 4.2vw, 3.25rem); line-height: 1.15; font-weight: 600; margin-bottom: 18px; }
+    .hero h1 em { display: block; font-style: italic; font-weight: 500; color: #56463d; }
+    .hero p { color: var(--muted); font-size: 0.96rem; max-width: 440px; margin-bottom: 28px; }
+    .hero-collage { position: relative; display: flex; justify-content: center; align-items: center; padding: 16px 0; }
+    .hero-arch-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 220px 220px 16px 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(145, 86, 62, 0.25), 0 0 0 4px rgba(255, 248, 242, 0.88), inset 0 0 24px rgba(255, 255, 255, 0.48);
+    }
+    .hero-img-main { width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; display: block; background: var(--bg-soft); border: none; }
+    .hero-arch-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.45) 48%, rgba(255, 240, 230, 0.2) 54%, transparent 70%);
+      transform: translateX(-120%);
+      animation: glossyShine 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes glossyShine {
+      0% { transform: translateX(-120%); }
+      45%, 100% { transform: translateX(130%); }
+    }
+    .sparkle {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      background: radial-gradient(circle, #ffffff 15%, rgba(255, 224, 196, 0.92) 55%, transparent 72%);
+      clip-path: polygon(50% 0%, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0% 50%, 40% 38%);
+      animation: twinkle 2.6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .sparkle.s1 { top: 8%; right: 8%; width: 18px; height: 18px; animation-delay: 0s; }
+    .sparkle.s2 { top: 28%; left: 4%; width: 14px; height: 14px; animation-delay: 0.9s; }
+    .sparkle.s3 { bottom: 18%; right: 4%; width: 15px; height: 15px; animation-delay: 1.7s; }
+    .sparkle.s4 { top: 14%; left: 16%; width: 11px; height: 11px; animation-delay: 1.3s; }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.28; transform: scale(0.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(18deg); }
+    }
+    .how-section {
+      background: linear-gradient(180deg, rgba(240, 190, 165, 0.72) 0%, rgba(232, 176, 148, 0.72) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 64px 24px;
+    }
+    .section-inner { max-width: 1120px; margin: 0 auto; }
+    .how-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+    .how-section h2 { font-size: 1.85rem; font-weight: 600; margin-bottom: 4px; }
+    .how-sub { font-size: 0.9rem; color: var(--muted); }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .step-box {
+      background: rgba(255, 251, 248, 0.9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 24px 22px;
+      box-shadow: 0 8px 24px rgba(35, 30, 27, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+    }
+    .step-box:hover { transform: translateY(-4px); background: #ffffff; border-color: #cf9e84; box-shadow: var(--shadow); }
+    .step-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .step-num { width: 32px; height: 32px; border-radius: 50%; background: var(--btn-dark); color: #ffffff; font-size: 0.82rem; font-weight: 700; display: grid; place-items: center; }
+    .step-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--ink); font-size: 0.9rem; display: grid; place-items: center; }
+    .step-box h3 { font-size: 1.02rem; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+    .step-box p { font-size: 0.87rem; color: var(--muted); line-height: 1.6; }
+    .catalog-section { padding: 56px 24px; }
+    .catalog-section .section-inner { max-width: 900px; }
+    .catalog-head h2 { font-size: 1.95rem; font-weight: 600; margin-bottom: 6px; }
+    .catalog-head p { color: var(--muted); font-size: 0.9rem; margin-bottom: 18px; }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .tab-btn {
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 248, 0.92);
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--btn-dark); color: #ffffff; border-color: var(--btn-dark); }
+    .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; }
+    .flower-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .flower-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: #cf9e84; }
+    .flower-img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; object-position: center center; padding: 6px; display: block; background: #f8ebe4; }
+    .flower-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+    .flower-cat { font-size: 0.72rem; color: var(--muted); display: block; margin-bottom: 1px; }
+    .flower-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 1px; }
+    .tap-hint { font-size: 0.74rem; color: var(--muted); }
+    .card-extra { display: none; padding-top: 8px; border-top: 1px dashed var(--line); margin-top: 4px; }
+    .flower-card.open .card-extra { display: block; }
+    .flower-card.open .tap-hint { display: none; }
+    .flower-desc { font-size: 0.81rem; color: var(--muted); line-height: 1.5; margin-bottom: 6px; }
+    .flower-price { font-weight: 700; font-size: 0.85rem; color: var(--ink); }
+    .order-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(35, 30, 27, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .order-modal-backdrop.show { display: flex; }
+    .order-modal {
+      width: 100%;
+      max-width: 520px;
+      background: #fffbf8;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(35, 30, 27, 0.25);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 1.42rem; font-weight: 600; }
+    .close-modal-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: #ffffff; color: var(--ink); font-size: 1.05rem; cursor: pointer; }
+    .selected-product-box { background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius-md); padding: 12px 14px; margin-bottom: 14px; font-size: 0.88rem; }
+    .selected-product-box strong { display: block; font-size: 0.96rem; }
+    .size-choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .size-option-btn {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .size-option-btn:hover { border-color: #c99d85; }
+    .size-option-btn.active { background: var(--btn-dark); color: #ffffff; border-color: var(--btn-dark); }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+    }
+    .form-group textarea { min-height: 70px; resize: vertical; }
+    .payment-detail-box { background: #fdf4ee; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.84rem; color: var(--ink); }
+    .estimate-summary-box { background: #fdf6f1; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.84rem; color: var(--ink); }
+    .estimate-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 4px 0; }
+    .estimate-row span:first-child { color: var(--muted); }
+    .estimate-row strong { text-align: right; }
+    .estimate-total-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-top: 6px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 0.9rem; }
+    .estimate-note { margin-top: 6px; font-size: 0.77rem; color: var(--muted); line-height: 1.45; }
+    .order-terms-box { background: #fff7f2; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 14px; font-size: 0.8rem; color: var(--ink); }
+    .order-terms-box strong { display: block; font-size: 0.84rem; margin-bottom: 6px; color: var(--ink); }
+    .order-terms-list { list-style: none; display: grid; gap: 5px; color: var(--muted); line-height: 1.45; }
+    .order-terms-list li::before { content: "•"; margin-right: 8px; color: var(--ink); font-weight: 700; }
+    .qris-badge { display: inline-block; background: var(--btn-dark); color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: var(--radius-pill); margin-bottom: 6px; letter-spacing: 0.04em; }
+    .qris-preview { width: 100%; max-width: 340px; height: auto; object-fit: contain; display: block; margin: 10px auto; border-radius: 12px; border: 1px solid var(--line); background: #ffffff; padding: 8px; cursor: zoom-in; }
+    .bank-info-line { margin-top: 6px; padding: 9px 11px; background: #ffffff; border: 1px dashed var(--line); border-radius: 10px; font-size: 0.83rem; }
+    .modal-actions { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .modal-actions .btn { flex: 1; min-width: 140px; }
+    .btn-full-back { width: 100%; margin-top: 10px; }
+    .map-choice-list { display: grid; gap: 10px; margin-top: 12px; }
+    .map-choice-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .map-choice-card:hover { transform: translateY(-2px); border-color: #c99d85; box-shadow: 0 8px 20px rgba(35, 30, 27, 0.08); }
+    .map-choice-card strong { display: block; font-size: 0.94rem; }
+    .map-choice-card span { display: block; font-size: 0.79rem; color: var(--muted); }
+    .map-choice-arrow { font-size: 1rem; font-weight: 700; color: var(--ink); flex-shrink: 0; }
+    .receipt-box { background: #ffffff; border: 1.5px dashed #b98f79; border-radius: 16px; padding: 18px; font-size: 0.85rem; color: var(--ink); }
+    .receipt-header { text-align: center; padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px dashed #d6b3a0; }
+    .receipt-header h4 { font-size: 1.25rem; font-weight: 600; margin-bottom: 2px; }
+    .receipt-meta { font-size: 0.76rem; color: var(--muted); }
+    .receipt-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 5px 0; border-bottom: 1px dotted #ecd5c8; }
+    .receipt-row:last-of-type { border-bottom: none; }
+    .receipt-row span:first-child { color: var(--muted); flex-shrink: 0; }
+    .receipt-row strong, .receipt-row span:last-child { text-align: right; word-break: break-word; }
+    .receipt-note-box { margin-top: 10px; padding: 10px 12px; background: #fdf6f1; border-radius: 10px; font-size: 0.82rem; }
+    .empty-orders-box { background: #fdf6f1; border: 1px dashed var(--line); border-radius: 14px; padding: 22px 16px; text-align: center; color: var(--muted); font-size: 0.88rem; }
+    .saved-order-card { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; }
+    .saved-order-card:last-child { margin-bottom: 0; }
+    .saved-order-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .saved-order-code { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .saved-order-title { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+    .saved-order-meta { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 10px; }
+    .saved-order-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .saved-order-actions .btn { padding: 7px 12px; font-size: 0.78rem; }
+    .saved-order-actions .btn:not(.btn-hapus-pesanan) { flex: 1; min-width: 110px; }
+    .btn-hapus-pesanan {
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 246, 0.95);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-hapus-pesanan:hover {
+      background: var(--btn-dark);
+      color: #ffffff;
+      border-color: var(--btn-dark);
+    }
+    .gallery-preview-img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: var(--radius-md); background: var(--bg-soft); display: block; margin-bottom: 12px; }
+    .gallery-preview-caption { font-size: 0.9rem; color: var(--muted); margin-bottom: 14px; }
+    .craft-section {
+      background: rgba(255, 248, 243, 0.82);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 76px 24px;
+    }
+    .craft-top { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 48px; align-items: center; }
+    .craft-img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; object-position: center center; border-radius: var(--radius-lg); background: var(--bg-soft); display: block; }
+    .craft-copy h2 { font-size: 2rem; font-weight: 600; margin-bottom: 12px; }
+    .craft-copy p { color: var(--muted); font-size: 0.94rem; margin-bottom: 18px; }
+    .craft-list { list-style: none; display: grid; gap: 9px; font-size: 0.9rem; color: var(--ink); }
+    .craft-list li::before { content: "•"; margin-right: 10px; color: var(--muted); }
+    .gallery-section { padding: 68px 24px; }
+    .gallery-section .section-inner { max-width: 920px; }
+    .gallery-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .gallery-section h2 { font-size: 1.9rem; font-weight: 600; }
+    .gallery-note { font-size: 0.82rem; color: var(--muted); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .gallery-item {
+      border-radius: 999px 999px 14px 14px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 248, 242, 0.88);
+      background: var(--bg-card);
+      box-shadow: 0 12px 28px rgba(145, 86, 62, 0.18);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gallery-item:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(145, 86, 62, 0.26); }
+    .gallery-item img { width: 100%; aspect-ratio: 4 / 4.6; object-fit: cover; object-position: center center; background: var(--bg-soft); display: block; }
+    .reviews-section {
+      background: linear-gradient(180deg, rgba(242, 194, 170, 0.78) 0%, rgba(235, 180, 152, 0.82) 100%);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 72px 24px;
+    }
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .reviews-kicker { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
+    .reviews-title { font-size: 1.9rem; font-weight: 600; color: var(--ink); }
+    .reviews-controls-bar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .rating-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 251, 248, 0.95);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 8px 16px;
+      font-size: 0.84rem;
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(35, 30, 27, 0.05);
+    }
+    .rating-stars-visual { color: #b5622c; letter-spacing: 1.5px; font-size: 0.94rem; font-weight: 700; }
+    .rating-score { font-weight: 700; }
+    .rating-sub { color: var(--muted); font-size: 0.78rem; }
+    .slider-nav-group { display: inline-flex; gap: 8px; }
+    .slider-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 251, 248, 0.95);
+      color: var(--ink);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(35, 30, 27, 0.06);
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+    .slider-btn:hover { transform: translateY(-1px); background: var(--btn-dark); color: #ffffff; }
+    .reviews-carousel-wrap { position: relative; }
+    .reviews-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 2px 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #c8987e rgba(255, 251, 248, 0.45);
+    }
+    .reviews-track::-webkit-scrollbar { height: 7px; }
+    .reviews-track::-webkit-scrollbar-track { background: rgba(255, 251, 248, 0.45); border-radius: var(--radius-pill); }
+    .reviews-track::-webkit-scrollbar-thumb { background: #c8987e; border-radius: var(--radius-pill); }
+    .review-card {
+      flex: 0 0 calc(33.333% - 12px);
+      min-width: 290px;
+      scroll-snap-align: start;
+      background: rgba(255, 251, 248, 0.96);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 10px 26px rgba(35, 30, 27, 0.06);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .review-card:hover { transform: translateY(-3px); border-color: #cf9e84; box-shadow: var(--shadow); }
+    .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .review-rating-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .review-tag { font-size: 0.72rem; font-weight: 600; color: var(--muted); background: rgba(243, 203, 182, 0.5); border: 1px solid var(--line); padding: 3px 10px; border-radius: var(--radius-pill); }
+    .review-card-quote { font-size: 0.9rem; color: var(--ink); line-height: 1.62; }
+    .review-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 0.8rem; }
+    .review-card-author { font-weight: 700; color: var(--ink); }
+    .review-card-meta { color: var(--muted); font-size: 0.74rem; }
+    .btn-hapus-ulasan {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: rgba(255, 250, 246, 0.95);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-hapus-ulasan:hover { background: var(--btn-dark); color: #ffffff; border-color: var(--btn-dark); }
+    .review-composer-box {
+      margin-top: 22px;
+      background: rgba(255, 251, 248, 0.92);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: 0 8px 22px rgba(35, 30, 27, 0.05);
+    }
+    .composer-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+    .composer-top h3 { font-size: 1rem; font-weight: 700; color: var(--ink); }
+    .rating-slider-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fdf5f0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+    }
+    .rating-slider-control input[type="range"] { accent-color: #26211e; width: 120px; cursor: pointer; }
+    .composer-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; align-items: center; }
+    .composer-grid input, .composer-grid select {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .composer-quote-row { margin-top: 10px; display: flex; gap: 10px; }
+    .composer-quote-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+    }
+    .visit-section { background: rgba(244, 204, 181, 0.75); padding: 76px 24px; }
+    .visit-section h2 { font-size: 2rem; font-weight: 600; margin-bottom: 32px; }
+    .visit-grid { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 40px; align-items: start; }
+    .visit-info { display: grid; gap: 18px; }
+    .visit-row span { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 2px; }
+    .visit-row strong { font-size: 0.95rem; font-weight: 600; }
+    .care-mini-box {
+      margin-top: 16px;
+      background: rgba(255, 251, 248, 0.88);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .care-mini-box h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .care-list { list-style: none; display: grid; gap: 7px; font-size: 0.83rem; color: var(--muted); }
+    .care-list li::before { content: "✿"; margin-right: 8px; color: var(--ink); }
+    footer { border-top: 1px solid var(--line); padding: 22px 24px; font-size: 0.78rem; color: var(--muted); }
+    .footer-inner { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .hero, .steps-grid, .catalog-grid, .craft-top, .gallery-grid, .visit-grid, .composer-grid { grid-template-columns: 1fr; }
+      .review-card { flex: 0 0 86%; }
+      .composer-quote-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav-wrap">
+      <a href="#beranda" class="brand">
+        <span class="brand-icon">✿</span>
+        <span>Rona Florist</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#cara-pesan">Cara pesan</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <button type="button" class="btn btn-dark" onclick="bukaPesananSaya()">
+        <span>Pesanan Saya</span>
+        <span class="order-count-pill" id="orderCountBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="welcome-ticker" role="region" aria-label="Selamat datang di Rona Florist">
+    <div class="welcome-ticker-track">
+      <div class="welcome-ticker-group">
+        <span>Selamat datang di <span class="welcome-ticker-brand">Rona Florist</span></span>
+        <span class="welcome-ticker-flower" aria-hidden="true">✿</span>
+        <span>Terima kasih sudah mampir — temukan rangkaian bunga terbaik untuk orang tersayang</span>
+        <span class="welcome-ticker-flower" aria-hidden="true">✿</span>
+      </div>
+      <div class="welcome-ticker-group" aria-hidden="true">
+        <span>Selamat datang di <span class="welcome-ticker-brand">Rona Florist</span></span>
+        <span class="welcome-ticker-flower">✿</span>
+        <span>Terima kasih sudah mampir — temukan rangkaian bunga terbaik untuk orang tersayang</span>
+        <span class="welcome-ticker-flower">✿</span>
+      </div>
+      <div class="welcome-ticker-group" aria-hidden="true">
+        <span>Selamat datang di <span class="welcome-ticker-brand">Rona Florist</span></span>
+        <span class="welcome-ticker-flower">✿</span>
+        <span>Terima kasih sudah mampir — temukan rangkaian bunga terbaik untuk orang tersayang</span>
+        <span class="welcome-ticker-flower">✿</span>
+      </div>
+      <div class="welcome-ticker-group" aria-hidden="true">
+        <span>Selamat datang di <span class="welcome-ticker-brand">Rona Florist</span></span>
+        <span class="welcome-ticker-flower">✿</span>
+        <span>Terima kasih sudah mampir — temukan rangkaian bunga terbaik untuk orang tersayang</span>
+        <span class="welcome-ticker-flower">✿</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero" id="beranda">
+    <div>
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span>Buka setiap hari, 07.00–21.00</span>
+      </div>
+      <h1 class="serif">Bunga memang tidak abadi, <em>Tapi maknanya akan selalu tinggal di hati.</em></h1>
+      <p>Bouquet collection, bloom board, dan bloom box yang dirangkai dengan tangan. Pilih rangkaian favoritmu, isi form pemesanan, lalu unduh atau kirim struknya.</p>
+    </div>
+    <div class="hero-collage">
+      <span class="sparkle s1" aria-hidden="true"></span>
+      <span class="sparkle s2" aria-hidden="true"></span>
+      <span class="sparkle s3" aria-hidden="true"></span>
+      <span class="sparkle s4" aria-hidden="true"></span>
+      <div class="hero-arch-wrap">
+        <img class="hero-img-main" src="Rangkaian%20Bunga%20Pink%20Rona%20Florist.png" alt="Rangkaian Bunga Pink Rona Florist" />
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section" id="cara-pesan">
+    <div class="section-inner">
+      <div class="how-header">
+        <div>
+          <h2 class="serif">Cara pesan</h2>
+          <p class="how-sub">Tiga langkah praktis untuk memesan rangkaian bunga.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-box">
+          <div class="step-top">
+            <span class="step-num">1</span>
+            <span class="step-icon" aria-hidden="true">✿</span>
+          </div>
+          <h3>Klik rangkaian</h3>
+          <p>Klik kartu rangkaian di katalog untuk melihat keterangan, harga, dan tombol pesan.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-top">
+            <span class="step-num">2</span>
+            <span class="step-icon" aria-hidden="true">📝</span>
+          </div>
+          <h3>Isi form pesanan</h3>
+          <p>Klik Pesan Sekarang lalu lengkapi nama, opsi kirim/ambil, dan metode pembayaran.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-top">
+            <span class="step-num">3</span>
+            <span class="step-icon" aria-hidden="true">✓</span>
+          </div>
+          <h3>Struk muncul otomatis</h3>
+          <p>Setelah form diisi, struk otomatis tampil dan bisa diunduh sebagai gambar atau dikirim ke WhatsApp admin.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="catalog-section" id="katalog">
+    <div class="section-inner">
+      <div class="catalog-head">
+        <h2 class="serif">Katalog</h2>
+        <p>Klik salah satu kartu rangkaian untuk melihat keterangan dan tombol pesan.</p>
+      </div>
+      <div class="filter-tabs">
+        <button class="tab-btn active" onclick="filterKategori('bouquet-collection', this)">Bouquet Collection (9)</button>
+        <button class="tab-btn" onclick="filterKategori('bloom-board', this)">Bloom Board (9)</button>
+        <button class="tab-btn" onclick="filterKategori('bloom-box', this)">Bloom Box (9)</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid">
+        <!-- BOUQUET COLLECTION (1 - 9) -->
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Cream Rose" data-harga="Mulai Rp 225.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-1.jpg" alt="Cream Rose" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Cream Rose</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga warna putih dan cream dengan wrapping kuning.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Sweet Pastel" data-harga="Mulai Rp 200.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-2.jpg" alt="Sweet Pastel" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Sweet Pastel</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga pink, ungu, dan kuning dengan wrapping pastel.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Sunflower Pink" data-harga="Mulai Rp 225.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-3.jpg" alt="Sunflower Pink" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Sunflower Pink</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga matahari dengan bunga pink dan wrapping putih.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Pink Lily" data-harga="Mulai Rp 225.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-4.jpg" alt="Pink Lily" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Pink Lily</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily pink dan bunga kecil dengan wrapping hitam.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Blue Hydrangea" data-harga="Mulai Rp 250.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-5.jpg" alt="Blue Hydrangea" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Blue Hydrangea</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga biru dan putih dengan wrapping biru muda.</p>
+              <div class="flower-price">Mulai Rp 250.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Pink Elegance" data-harga="Mulai Rp 225.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-6.jpg" alt="Pink Elegance" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Pink Elegance</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily dan mawar pink dengan wrapping hitam.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Lavender Lily" data-harga="Mulai Rp 250.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-7.jpg" alt="Lavender Lily" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Lavender Lily</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga ungu dengan wrapping lavender.</p>
+              <div class="flower-price">Mulai Rp 250.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Rose Garden" data-harga="Mulai Rp 250.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-8.jpg" alt="Rose Garden" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Rose Garden</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga mawar merah, pink, dan putih dengan wrapping putih.</p>
+              <div class="flower-price">Mulai Rp 250.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bouquet-collection" data-produk="Summer Bloom" data-harga="Mulai Rp 275.000" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/bouquet-9.jpg" alt="Summer Bloom" />
+          <div class="flower-body">
+            <span class="flower-cat">Bouquet Collection</span>
+            <h3 class="flower-title">Summer Bloom</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga matahari, lily pink, dan bunga biru dengan wrapping cokelat.</p>
+              <div class="flower-price">Mulai Rp 275.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOOM BOARD (1 - 9) -->
+        <article class="flower-card" data-kat="bloom-board" data-produk="Pastel Flower" data-harga="Mulai Rp 275.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-1.jpg" alt="Pastel Flower" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Pastel Flower</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga biru, pink, dan putih dengan wadah biru muda.</p>
+              <div class="flower-price">Mulai Rp 275.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Pink Blossom" data-harga="Mulai Rp 300.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-2.jpg" alt="Pink Blossom" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Pink Blossom</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga pink dan putih dengan wadah box hitam.</p>
+              <div class="flower-price">Mulai Rp 300.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Red Rose" data-harga="Mulai Rp 325.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-3.jpg" alt="Red Rose" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Red Rose</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian mawar merah dan bunga merah dengan wadah hitam.</p>
+              <div class="flower-price">Mulai Rp 325.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Pink Rose" data-harga="Mulai Rp 275.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-4.jpg" alt="Pink Rose" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Pink Rose</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga pink dan mawar dalam pot pink.</p>
+              <div class="flower-price">Mulai Rp 275.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Red Bloom" data-harga="Mulai Rp 325.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-5.jpg" alt="Red Bloom" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Red Bloom</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga merah, peach, dan pink dalam box merah.</p>
+              <div class="flower-price">Mulai Rp 325.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Blue Rose" data-harga="Mulai Rp 300.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-6.jpg" alt="Blue Rose" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Blue Rose</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga biru dan putih dalam box putih.</p>
+              <div class="flower-price">Mulai Rp 300.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Pink Lily" data-harga="Mulai Rp 275.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-7.jpg" alt="Pink Lily" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Pink Lily</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian lily pink dengan tambahan bunga putih.</p>
+              <div class="flower-price">Mulai Rp 275.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Chocolate Flower" data-harga="Mulai Rp 350.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-8.jpg" alt="Chocolate Flower" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Chocolate Flower</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga pink dan putih dengan tambahan cokelat.</p>
+              <div class="flower-price">Mulai Rp 350.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-board" data-produk="Pink Daisy" data-harga="Mulai Rp 275.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/board-9.jpg" alt="Pink Daisy" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Board</span>
+            <h3 class="flower-title">Pink Daisy</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga pink, ungu, dan putih pada papan bunga.</p>
+              <div class="flower-price">Mulai Rp 275.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- BLOOM BOX (1 - 9) -->
+        <article class="flower-card" data-kat="bloom-box" data-produk="Blush Rose Box" data-harga="Mulai Rp 200.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-1.jpg" alt="Blush Rose Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Blush Rose Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga mawar warna pink dan cream dengan hiasan bunga kecil berwarna putih dalam kemasan box berbentuk lengkung.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Pink Lily Box" data-harga="Mulai Rp 225.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-2.jpg" alt="Pink Lily Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Pink Lily Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily pink dengan tambahan bunga kecil warna pastel dan daun hijau dalam kemasan box putih.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Sunny Bloom Box" data-harga="Mulai Rp 200.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-3.jpg" alt="Sunny Bloom Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Sunny Bloom Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga matahari mini warna kuning, mawar pink, dan bunga ungu dengan sentuhan pita pink.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Purple Daisy Box" data-harga="Mulai Rp 200.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-4.jpg" alt="Purple Daisy Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Purple Daisy Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga warna ungu dan putih dengan bentuk kelopak menyerupai daisy, dilengkapi hiasan bunga kecil.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Burgundy Heart Box" data-harga="Mulai Rp 225.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-5.jpg" alt="Burgundy Heart Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Burgundy Heart Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily pink dan bunga bernuansa merah maroon dengan hiasan bingkai berbentuk hati.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Peach Garden Box" data-harga="Mulai Rp 225.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-6.jpg" alt="Peach Garden Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Peach Garden Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily peach, gerbera, dan bunga kecil warna ungu serta pink dengan perpaduan warna hangat.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Red Elegance Box" data-harga="Mulai Rp 200.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-7.jpg" alt="Red Elegance Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Red Elegance Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga warna merah maroon dan cream dengan tampilan elegan dalam kemasan hitam.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Pink Blossom Box" data-harga="Mulai Rp 225.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-8.jpg" alt="Pink Blossom Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Pink Blossom Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga bernuansa pink dan putih yang terdiri dari mawar, lily, dan bunga kecil dengan tampilan pastel.</p>
+              <div class="flower-price">Mulai Rp 225.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+        <article class="flower-card" data-kat="bloom-box" data-produk="Peach Lily Box" data-harga="Mulai Rp 200.000" style="display:none;" onclick="toggleKartu(this)">
+          <img class="flower-img" src="galeri/box-9.jpg" alt="Peach Lily Box" />
+          <div class="flower-body">
+            <span class="flower-cat">Bloom Box</span>
+            <h3 class="flower-title">Peach Lily Box</h3>
+            <span class="tap-hint">Klik kartu untuk lihat detail</span>
+            <div class="card-extra">
+              <p class="flower-desc">Rangkaian bunga lily warna peach dengan tambahan bunga pink dan putih dalam kemasan box lengkung berwarna putih.</p>
+              <div class="flower-price">Mulai Rp 200.000</div>
+              <button type="button" class="btn-pesan-sekarang" onclick="bukaFormPesanan(event, this)">Pesan Sekarang</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Form Pemesanan, Struk, Pesanan Saya & Pilihan Peta -->
+  <div class="order-modal-backdrop" id="orderModalBackdrop" onclick="tutupModalLuar(event, 'orderModalBackdrop')">
+    <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 class="serif" id="modalTitle">Form Pemesanan</h3>
+        <button type="button" class="close-modal-btn" onclick="tutupFormPesanan()" aria-label="Tutup modal">✕</button>
+      </div>
+      <div id="orderFormView">
+        <div class="selected-product-box">
+          <strong id="modalProdukNama">-</strong>
+          <span id="modalProdukHarga">-</span>
+        </div>
+        <form id="orderForm" onsubmit="tampilkanStrukOtomatis(event)">
+          <div class="form-group">
+            <label>Ukuran / Variasi Rangkaian *</label>
+            <div class="size-choice-grid" role="group" aria-label="Pilihan ukuran rangkaian">
+              <button type="button" class="size-option-btn active" data-ukuran="Standard" onclick="pilihUkuranRangkaian('Standard', this)">Standard</button>
+              <button type="button" class="size-option-btn" data-ukuran="Medium" onclick="pilihUkuranRangkaian('Medium', this)">Medium (+Rp 40.000)</button>
+              <button type="button" class="size-option-btn" data-ukuran="Large" onclick="pilihUkuranRangkaian('Large', this)">Large (+Rp 90.000)</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="namaPemesan">Nama Pemesan *</label>
+            <input type="text" id="namaPemesan" placeholder="Contoh: Rina" required />
+          </div>
+          <div class="form-group">
+            <label for="noWaPemesan">Nomor WA Pemesan (opsional)</label>
+            <input type="tel" id="noWaPemesan" placeholder="Contoh: 081234567890" />
+          </div>
+          <div class="form-group">
+            <label for="opsiPengambilan">Opsi Pengambilan *</label>
+            <select id="opsiPengambilan" onchange="toggleAlamatField(); perbaruiRingkasanEstimasi();">
+              <option value="Diantar">Diantar (Kurir Lokal / Kurir Toko)</option>
+              <option value="Ambil Langsung">Ambil Langsung (Jl. Wonosari Barat Rt06 Rw09 Ngaliyan Semarang)</option>
+            </select>
+          </div>
+          <div class="form-group" id="alamatGroup">
+            <label for="alamatKirim">Alamat Lengkap Pengiriman *</label>
+            <textarea id="alamatKirim" placeholder="Tulis alamat lengkap, patokan, dan nama penerima bila diantar..." required></textarea>
+          </div>
+          <div class="form-group">
+            <label for="jadwalKirim">Tanggal & Jam Kirim / Ambil *</label>
+            <input type="text" id="jadwalKirim" placeholder="Contoh: Besok jam 13.00" required />
+          </div>
+          <div class="form-group">
+            <label for="metodeBayar">Metode Pembayaran *</label>
+            <select id="metodeBayar" onchange="toggleDetailPembayaran()">
+              <option value="QRIS">QRIS (RONA FLORIST)</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="Bayar di Workshop">Bayar di Workshop</option>
+            </select>
+          </div>
+          <div class="form-group" id="pilihanBankGroup" style="display:none;">
+            <label for="pilihanBank">Pilih Bank Tujuan</label>
+            <select id="pilihanBank" onchange="updateInfoBank()">
+              <option value="BCA">Bank BCA</option>
+              <option value="Mandiri">Bank Mandiri</option>
+              <option value="BRI">Bank BRI</option>
+              <option value="BNI">Bank BNI</option>
+            </select>
+          </div>
+          <div class="payment-detail-box" id="paymentDetailBox">
+            <span class="qris-badge">QRIS RONA FLORIST</span>
+            <div><strong>Merchant:</strong> RONA FLORIST</div>
+            <img class="qris-preview" src="galeri/qris-rona.jpg" alt="QRIS Rona Florist" onclick="perbesarQris(this.src)" />
+            <button type="button" class="btn btn-outline" style="width:100%;margin-bottom:8px;" onclick="perbesarQris('galeri/qris-rona.jpg')">Perbesar Gambar QRIS</button>
+            <div class="bank-info-line">Scan kode QRIS RONA FLORIST (aplikasi lain juga bisa bayar lewat QRIS ini). Konfirmasi total + ongkir bila diantar dengan admin via WhatsApp.</div>
+          </div>
+          <div class="form-group">
+            <label for="catatanUcapan">Kartu Ucapan / Catatan Tambahan</label>
+            <textarea id="catatanUcapan" placeholder="Tulis isi kartu ucapan atau request tambahan..."></textarea>
+          </div>
+          <div class="estimate-summary-box" id="estimateSummaryBox">
+            <div class="estimate-row"><span>Ukuran Rangkaian</span><strong id="ringkasanUkuran">Standard</strong></div>
+            <div class="estimate-row"><span>Estimasi Harga Rangkaian</span><strong id="ringkasanHargaDasar">-</strong></div>
+            <div class="estimate-row"><span>Info Ongkir</span><strong id="ringkasanOngkir">-</strong></div>
+            <div class="estimate-total-row"><strong>Estimasi Total</strong><strong id="ringkasanTotal">-</strong></div>
+            <p class="estimate-note" id="ringkasanCatatan">-</p>
+          </div>
+          <div class="order-terms-box" id="orderTermsBox">
+            <strong>Ketentuan Singkat Pemesanan</strong>
+            <ul class="order-terms-list">
+              <li>Jam operasional & pengambilan/pengiriman: setiap hari pukul 07.00–21.00 (konfirmasi jadwal lebih awal untuk pesanan mendadak).</li>
+              <li>Ongkos kirim kurir/pengantaran dihitung terpisah sesuai jarak dan dikonfirmasi admin via WhatsApp.</li>
+              <li>Warna wrapping, ukuran, dan kartu ucapan dapat disesuaikan selama stok bunga/bahan tersedia.</li>
+            </ul>
+          </div>
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-dark">Kirim & Tampilkan Struk</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Struk Otomatis Keluar Setelah Form Lengkap -->
+      <div id="receiptView" style="display:none;">
+        <div class="receipt-box">
+          <div class="receipt-header">
+            <h4 class="serif">STRUK PESANAN — RONA FLORIST</h4>
+            <div class="receipt-meta" id="strukMeta">-</div>
+          </div>
+          <div class="receipt-row"><span>No. Pesanan</span><strong id="strukNoOrder">-</strong></div>
+          <div class="receipt-row"><span>Rangkaian</span><strong id="strukProduk">-</strong></div>
+          <div class="receipt-row"><span>Ukuran</span><strong id="strukUkuran">-</strong></div>
+          <div class="receipt-row"><span>Estimasi Harga</span><span id="strukHarga">-</span></div>
+          <div class="receipt-row"><span>Pemesan</span><span id="strukNama">-</span></div>
+          <div class="receipt-row"><span>No. WA Pemesan</span><span id="strukWaPemesan">-</span></div>
+          <div class="receipt-row"><span>Pengambilan</span><strong id="strukPengambilan">-</strong></div>
+          <div class="receipt-row"><span>Alamat / Lokasi</span><span id="strukAlamat">-</span></div>
+          <div class="receipt-row"><span>Jadwal</span><span id="strukJadwal">-</span></div>
+          <div class="receipt-row"><span>Pembayaran</span><strong id="strukPembayaran">-</strong></div>
+          <div class="receipt-note-box">
+            <strong>Ucapan / Catatan:</strong>
+            <div id="strukCatatan">-</div>
+          </div>
+          <div class="receipt-note-box" style="text-align:center;margin-top:12px;">
+            <strong>Terima kasih telah memesan di Rona Florist!</strong>
+            <div style="margin-top:4px;color:var(--muted);">Semoga rangkaian bunga ini membawa kebahagiaan dan kesan hangat untuk penerimanya.</div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-dark" onclick="kirimStrukKeWaToko()">Kirim Struk ke WA Admin</button>
+          <button type="button" class="btn btn-outline" onclick="downloadStruk()">Download Struk</button>
+        </div>
+        <button type="button" class="btn btn-outline btn-full-back" onclick="kembaliKeBeranda()">Kembali</button>
+        <p style="margin-top:10px;font-size:0.8rem;color:var(--muted);text-align:center;line-height:1.5;">Silakan kirim struk ke WhatsApp admin untuk konfirmasi selanjutnya dan informasi lanjutan (termasuk detail ongkir bila diantar atau jadwal pengambilan).</p>
+      </div>
+
+      <!-- Daftar Pesanan Saya -->
+      <div id="myOrdersView" style="display:none;">
+        <div id="myOrdersList"></div>
+      </div>
+
+      <!-- Pilihan Buka Aplikasi Peta -->
+      <div id="mapChoiceView" style="display:none;">
+        <p style="font-size:0.86rem;color:var(--muted);">Pilih aplikasi peta untuk membuka titik lokasi <strong>Jl. Wonosari Barat Rt06 Rw09 Ngaliyan Semarang</strong>:</p>
+        <div class="map-choice-list">
+          <a id="linkGoogleMaps" href="#" target="_blank" rel="noopener noreferrer" class="map-choice-card">
+            <div><strong>Buka di Google Maps</strong><span>Cocok untuk Android, Windows, dan navigasi rute</span></div>
+            <span class="map-choice-arrow">↗</span>
+          </a>
+          <a id="linkAppleMaps" href="#" target="_blank" rel="noopener noreferrer" class="map-choice-card">
+            <div><strong>Buka di Apple Maps</strong><span>Cocok untuk iPhone, iPad, dan perangkat Apple</span></div>
+            <span class="map-choice-arrow">↗</span>
+          </a>
+        </div>
+        <button type="button" class="btn btn-outline btn-full-back" onclick="tutupFormPesanan()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preview Foto Galeri & QRIS -->
+  <div class="order-modal-backdrop" id="galleryModalBackdrop" onclick="tutupModalLuar(event, 'galleryModalBackdrop')">
+    <div class="order-modal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+      <div class="modal-head">
+        <h3 class="serif" id="galleryModalTitle">Foto Galeri</h3>
+        <button type="button" class="close-modal-btn" onclick="tutupPreviewGaleri()" aria-label="Tutup preview">✕</button>
+      </div>
+      <img id="galleryPreviewImg" class="gallery-preview-img" src="" alt="" />
+      <p id="galleryPreviewCaption" class="gallery-preview-caption"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-dark" onclick="pesanDariGaleri()">Pesan Rangkaian Mirip Ini</button>
+        <button type="button" class="btn btn-outline" onclick="tutupPreviewGaleri()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="craft-section" id="tentang">
+    <div class="section-inner">
+      <div class="craft-top">
+        <img class="craft-img" src="galeri/foto10.jpg" alt="Buket dirangkai dengan tangan" />
+        <div class="craft-copy">
+          <h2 class="serif">Dirangkai dengan tangan</h2>
+          <p>Satu tangkai bisa mengatakan hal yang sulit diucapkan. Biarkan bunga yang bicara untuk Anda.</p>
+          <ul class="craft-list">
+            <li>Dirangkai satu per satu</li>
+            <li>Bunga dipilih segar setiap pagi</li>
+            <li>Warna, ukuran, dan kartu ucapan bisa disesuaikan</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section class="gallery-section" id="galeri">
+    <div class="section-inner">
+      <div class="gallery-head">
+        <h2 class="serif">Galeri</h2>
+        <span class="gallery-note">Klik foto untuk melihat detail</span>
+      </div>
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item" data-judul="Bolsa Floral" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto1.jpg" alt="Bolsa Floral" /></div>
+        <div class="gallery-item" data-judul="Bouquet Bunga Inti Coquette" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto2.jpg" alt="Bouquet Bunga Inti Coquette" /></div>
+        <div class="gallery-item" data-judul="Buket Bunga Buatan" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto3.jpg" alt="Buket Bunga Buatan" /></div>
+        <div class="gallery-item" data-judul="Rangkaian Bunga 4" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto4.jpg" alt="Rangkaian Bunga 4" /></div>
+        <div class="gallery-item" data-judul="Rangkaian Bunga 5" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto5.jpg" alt="Rangkaian Bunga 5" /></div>
+        <div class="gallery-item" data-judul="Flower Bag Artificial Flowers" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto6.jpg" alt="Flower Bag Artificial Flowers" /></div>
+        <div class="gallery-item" data-judul="Hadiah untuknya" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto7.jpg" alt="Hadiah untuknya" /></div>
+        <div class="gallery-item" data-judul="Caja Floral" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto8.jpg" alt="Caja Floral" /></div>
+        <div class="gallery-item" data-judul="Rangkaian Bunga 9" data-ket="Rangkaian bunga koleksi Rona Florist." onclick="bukaPreviewGaleri(this)"><img src="galeri/foto9.jpg" alt="Rangkaian Bunga 9" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ULASAN PELANGGAN -->
+  <section class="reviews-section" id="ulasan">
+    <div class="section-inner">
+      <div class="reviews-header">
+        <div>
+          <span class="reviews-kicker">ULASAN PELANGGAN</span>
+          <h2 class="serif reviews-title">Kata mereka</h2>
+        </div>
+        <div class="reviews-controls-bar">
+          <div class="rating-summary">
+            <span class="rating-stars-visual" id="avgStarsText">★★★★☆</span>
+            <span class="rating-score" id="avgScoreText">4.6</span>
+            <span class="rating-sub" id="reviewCountText">dari 4 ulasan</span>
+          </div>
+          <div class="slider-nav-group" aria-label="Geser ulasan">
+            <button type="button" class="slider-btn" onclick="geserUlasan(-1)" aria-label="Geser ke kiri">←</button>
+            <button type="button" class="slider-btn" onclick="geserUlasan(1)" aria-label="Geser ke kanan">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="reviews-carousel-wrap">
+        <div class="reviews-track" id="reviewsTrack"></div>
+      </div>
+      <form class="review-composer-box" id="reviewForm" onsubmit="tambahUlasanBaru(event)">
+        <div class="composer-top">
+          <h3>Tulis ulasan & geser rating</h3>
+          <div class="rating-slider-control">
+            <span>Rating:</span>
+            <input type="range" id="ratingSlider" min="3" max="5" step="0.5" value="4.5" oninput="perbaruiSliderRating(this.value)" />
+            <span class="rating-stars-visual" id="sliderStarsPreview">★★★★☆</span>
+            <strong id="sliderScorePreview">4.5</strong>
+          </div>
+        </div>
+        <div class="composer-grid">
+          <input type="text" id="reviewerName" placeholder="Nama kamu (contoh: Sinta)" required />
+          <input
+            type="text"
+            id="reviewerProduct"
+            list="daftarMenuUlasan"
+            placeholder="Pilih menu atau ketik nama rangkaian custom..."
+            autocomplete="off"
+            required
+          />
+          <datalist id="daftarMenuUlasan"></datalist>
+          <button type="submit" class="btn btn-dark">Kirim Ulasan</button>
+        </div>
+        <div class="composer-quote-row">
+          <input type="text" id="reviewerQuote" placeholder="Ceritakan pengalamanmu memesan buket, bloom box, atau bloom board..." required />
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="visit-section" id="kontak">
+    <div class="section-inner">
+      <h2 class="serif">Kunjungi kami</h2>
+      <div class="visit-grid">
+        <div class="visit-info">
+          <div class="visit-row"><span>Alamat workshop & ambil pesanan</span><strong>Jl. Wonosari Barat Rt06 Rw09 Ngaliyan Semarang</strong></div>
+          <div class="visit-row"><span>Jam buka</span><strong>Setiap hari, 07.00–21.00</strong></div>
+          <div class="visit-row"><span>WhatsApp</span><strong>+62 817-7928-0016</strong></div>
+          <div class="visit-row"><span>Instagram</span><strong>@ronaflorist</strong></div>
+        </div>
+        <div>
+          <div class="care-mini-box">
+            <h3>Perawatan rangkaian</h3>
+            <ul class="care-list">
+              <li>Simpan di tempat sejuk dan hindari sinar matahari langsung</li>
+              <li>Jauhkan dari angin kipas atau AC yang terlalu kencang</li>
+              <li>Jaga kelembapan busa secukupnya untuk bloom box</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2026 Rona Florist</span>
+      <span>Bouquet Collection, Bloom Board & Bloom Box</span>
+    </div>
+  </footer>
+
+  <script>
+    const WA_TOKO = "6281779280016";
+    const ALAMAT_WORKSHOP = "Jl. Wonosari Barat Rt06 Rw09 Ngaliyan Semarang";
+    const LAT_RUMAH = -6.9790020;
+    const LNG_RUMAH = 110.4823420;
+    const LABEL_LOKASI = "Rona Florist - Jl. Wonosari Barat Rt06 Rw09 Ngaliyan Semarang";
+    const DAFTAR_BANK = {
+      BCA: { norek: "081779280016", an: "Rona Florist" },
+      Mandiri: { norek: "081779280016", an: "Rona Florist" },
+      BRI: { norek: "081779280016", an: "Rona Florist" },
+      BNI: { norek: "081779280016", an: "Rona Florist" }
+    };
+    const TAMBAHAN_UKURAN = {
+      Standard: { label: "Standard", tambah: 0 },
+      Medium: { label: "Medium", tambah: 40000 },
+      Large: { label: "Large", tambah: 90000 }
+    };
+    const KUNCI_STORAGE_PESANAN = "rona_florist_pesanan_v1";
+    const KUNCI_STORAGE_ULASAN = "rona_florist_ulasan_v1";
+    const ULASAN_BAWAAN = [
+      { id: "seed-1", isMine: false, nama: "Nadia", produk: "Sunflower Pink — Bouquet Collection", rating: 5.0, kutipan: "Buket Sunflower Pink-nya rapi, bunga mataharinya segar, dan wrapping putihnya bikin kelihatan manis banget.", status: "Diantar" },
+      { id: "seed-2", isMine: false, nama: "Dewi", produk: "Blush Rose Box — Bloom Box", rating: 4.5, kutipan: "Bloom box-nya cantik dan mudah diletakkan di meja. Pengiriman tepat waktu, cuma sempat agak macet di jalan.", status: "Diantar" },
+      { id: "seed-3", isMine: false, nama: "Rizky & Putri", produk: "Pastel Flower — Bloom Board", rating: 4.0, kutipan: "Pilihan warna pastel di bloom board-nya pas buat kado acara. Adminnya juga fast response saat konfirmasi jadwal.", status: "Ambil Langsung" },
+      { id: "seed-4", isMine: false, nama: "Dimas", produk: "Pink Lily — Bouquet Collection", rating: 5.0, kutipan: "Wrapping hitam dengan lily pink kelihatan elegan. Proses pesannya simpel dan struknya langsung keluar.", status: "Diantar" }
+    ];
+
+    function muatPesananDariStorage() {
+      try {
+        const raw = localStorage.getItem(KUNCI_STORAGE_PESANAN);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+    function simpanPesananKeStorage() {
+      try {
+        localStorage.setItem(KUNCI_STORAGE_PESANAN, JSON.stringify(daftarPesananSaya));
+      } catch (e) {}
+    }
+    function muatUlasanDariStorage() {
+      try {
+        const raw = localStorage.getItem(KUNCI_STORAGE_ULASAN);
+        if (raw === null) {
+          localStorage.setItem(KUNCI_STORAGE_ULASAN, JSON.stringify(ULASAN_BAWAAN));
+          return [...ULASAN_BAWAAN];
+        }
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...ULASAN_BAWAAN];
+      } catch (e) {
+        return [...ULASAN_BAWAAN];
+      }
+    }
+    function simpanUlasanKeStorage() {
+      try {
+        localStorage.setItem(KUNCI_STORAGE_ULASAN, JSON.stringify(daftarUlasan));
+      } catch (e) {}
+    }
+
+    let produkAktif = { nama: "", harga: "" };
+    let ukuranAktif = "Standard";
+    let teksStrukTerakhir = "";
+    let noOrderTerakhir = "";
+    let dataStrukTerakhir = null;
+    let daftarPesananSaya = muatPesananDariStorage();
+    let daftarUlasan = muatUlasanDariStorage();
+
+    function isiPilihanMenuUlasan() {
+      const listEl = document.getElementById("daftarMenuUlasan");
+      const kartuList = document.querySelectorAll("#catalogGrid .flower-card");
+      if (!listEl || !kartuList.length) return;
+      listEl.innerHTML = "";
+      kartuList.forEach((kartu) => {
+        const namaProduk = kartu.getAttribute("data-produk");
+        const katSlug = kartu.getAttribute("data-kat") || "";
+        const labelKat = kartu.querySelector(".flower-cat")?.textContent.trim() || katSlug.replace(/-/g, " ");
+        if (!namaProduk) return;
+        const opt = document.createElement("option");
+        opt.value = `${namaProduk} — ${labelKat}`;
+        listEl.appendChild(opt);
+      });
+    }
+
+    function ekstrakAngkaRupiah(teksHarga) {
+      const cocok = String(teksHarga || "").match(/([\d.]+)/);
+      if (!cocok) return null;
+      const angka = Number(cocok[1].replace(/\./g, ""));
+      return Number.isFinite(angka) && angka > 0 ? angka : null;
+    }
+    function formatRupiah(angka) {
+      return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+    }
+    function pilihUkuranRangkaian(ukuran, btnEl) {
+      ukuranAktif = TAMBAHAN_UKURAN[ukuran] ? ukuran : "Standard";
+      document.querySelectorAll(".size-option-btn").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-ukuran") === ukuranAktif);
+      });
+      if (btnEl) {
+        btnEl.classList.add("active");
+      }
+      perbaruiRingkasanEstimasi();
+    }
+    function hitungEstimasiPesanan(hargaTeks, opsiPengambilan, ukuranKey = ukuranAktif) {
+      const infoUkuran = TAMBAHAN_UKURAN[ukuranKey] || TAMBAHAN_UKURAN.Standard;
+      const hargaDasarAngka = ekstrakAngkaRupiah(hargaTeks);
+      const isDiantar = opsiPengambilan === "Diantar";
+      if (hargaDasarAngka !== null) {
+        const hargaDenganUkuran = hargaDasarAngka + infoUkuran.tambah;
+        const labelHargaDasar = `${formatRupiah(hargaDenganUkuran)} (${infoUkuran.label})`;
+        if (isDiantar) {
+          return {
+            ukuranLabel: infoUkuran.label,
+            hargaDasarLabel: labelHargaDasar,
+            ongkirLabel: "Sesuai jarak / kurir",
+            totalLabel: `Mulai ${formatRupiah(hargaDenganUkuran)} + ongkir`,
+            catatan: "Estimasi sudah termasuk pilihan ukuran rangkaian. Ongkir menyesuaikan jarak / kurir dan dikonfirmasi admin via WhatsApp."
+          };
+        }
+        return {
+          ukuranLabel: infoUkuran.label,
+          hargaDasarLabel: labelHargaDasar,
+          ongkirLabel: "Rp 0",
+          totalLabel: formatRupiah(hargaDenganUkuran),
+          catatan: `Sudah termasuk ukuran ${infoUkuran.label}. Ambil langsung di ${ALAMAT_WORKSHOP} (ongkir Rp 0).`
+        };
+      }
+      const labelCustomDasar = infoUkuran.tambah > 0
+        ? `${hargaTeks || "Sesuai request"} + ${formatRupiah(infoUkuran.tambah)} (${infoUkuran.label})`
+        : `${hargaTeks || "Sesuai ukuran & request"} (${infoUkuran.label})`;
+      if (isDiantar) {
+        return {
+          ukuranLabel: infoUkuran.label,
+          hargaDasarLabel: labelCustomDasar,
+          ongkirLabel: "Sesuai jarak / kurir",
+          totalLabel: "Menyesuaikan request + ongkir",
+          catatan: "Estimasi harga rangkaian, ukuran, dan ongkir sesuai jarak / kurir dikonfirmasi admin via WhatsApp."
+        };
+      }
+      return {
+        ukuranLabel: infoUkuran.label,
+        hargaDasarLabel: labelCustomDasar,
+        ongkirLabel: "Rp 0",
+        totalLabel: `Menyesuaikan request (${infoUkuran.label})`,
+        catatan: `Ambil langsung di ${ALAMAT_WORKSHOP} (ongkir Rp 0).`
+      };
+    }
+    function perbaruiRingkasanEstimasi() {
+      const opsiEl = document.getElementById("opsiPengambilan");
+      const opsi = opsiEl ? opsiEl.value : "Diantar";
+      const info = hitungEstimasiPesanan(produkAktif.harga, opsi, ukuranAktif);
+      const ukuranEl = document.getElementById("ringkasanUkuran");
+      const dasarEl = document.getElementById("ringkasanHargaDasar");
+      const ongkirEl = document.getElementById("ringkasanOngkir");
+      const totalEl = document.getElementById("ringkasanTotal");
+      const catatanEl = document.getElementById("ringkasanCatatan");
+      if (ukuranEl) ukuranEl.textContent = info.ukuranLabel;
+      if (dasarEl) dasarEl.textContent = info.hargaDasarLabel;
+      if (ongkirEl) ongkirEl.textContent = info.ongkirLabel;
+      if (totalEl) totalEl.textContent = info.totalLabel;
+      if (catatanEl) catatanEl.textContent = info.catatan;
+    }
+    function formatBintang(nilai) {
+      const penuh = Math.floor(nilai);
+      const setengah = nilai % 1 >= 0.5 ? 1 : 0;
+      const kosong = 5 - penuh - setengah;
+      return "★".repeat(penuh) + (setengah ? "⯨" : "") + "☆".repeat(Math.max(0, kosong));
+    }
+    function renderUlasan() {
+      const track = document.getElementById("reviewsTrack");
+      if (!track) return;
+      track.innerHTML = daftarUlasan.map((item) => `
+        <article class="review-card">
+          <div>
+            <div class="review-card-top">
+              <div class="review-rating-badge">
+                <span class="rating-stars-visual">${formatBintang(item.rating)}</span>
+                <span>${Number(item.rating).toFixed(1)}</span>
+              </div>
+              <span class="review-tag">${item.produk}</span>
+            </div>
+            <p class="review-card-quote">“${item.kutipan}”</p>
+          </div>
+          <div class="review-card-footer">
+            <span class="review-card-author">${item.nama}</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="review-card-meta">${item.status}</span>
+              ${item.isMine ? `<button type="button" class="btn-hapus-ulasan" onclick="hapusUlasanSaya('${item.id}')">Hapus</button>` : ""}
+            </div>
+          </div>
+        </article>
+      `).join("");
+      const total = daftarUlasan.reduce((acc, cur) => acc + Number(cur.rating), 0);
+      const rataRata = daftarUlasan.length ? (total / daftarUlasan.length).toFixed(1) : "0.0";
+      const avgStarsEl = document.getElementById("avgStarsText");
+      const avgScoreEl = document.getElementById("avgScoreText");
+      const countEl = document.getElementById("reviewCountText");
+      if (avgStarsEl) avgStarsEl.textContent = formatBintang(Math.round(Number(rataRata) * 2) / 2);
+      if (avgScoreEl) avgScoreEl.textContent = rataRata;
+      if (countEl) countEl.textContent = `dari ${daftarUlasan.length} ulasan`;
+    }
+    function hapusUlasanSaya(idUlasan) {
+      const target = daftarUlasan.find((item) => item.id === idUlasan && item.isMine);
+      if (!target) return;
+      daftarUlasan = daftarUlasan.filter((item) => item.id !== idUlasan);
+      simpanUlasanKeStorage();
+      renderUlasan();
+    }
+    function geserUlasan(arah) {
+      const track = document.getElementById("reviewsTrack");
+      if (!track) return;
+      const langkah = Math.max(300, track.clientWidth * 0.65);
+      track.scrollBy({ left: arah * langkah, behavior: "smooth" });
+    }
+    function perbaruiSliderRating(nilai) {
+      const angka = Number(nilai);
+      const previewStars = document.getElementById("sliderStarsPreview");
+      const previewScore = document.getElementById("sliderScorePreview");
+      if (previewStars) previewStars.textContent = formatBintang(angka);
+      if (previewScore) previewScore.textContent = angka.toFixed(1);
+    }
+    function tambahUlasanBaru(event) {
+      event.preventDefault();
+      const namaInput = document.getElementById("reviewerName");
+      const produkInput = document.getElementById("reviewerProduct");
+      const kutipanInput = document.getElementById("reviewerQuote");
+      const sliderInput = document.getElementById("ratingSlider");
+      const nama = namaInput.value.trim();
+      const produk = produkInput.value.trim();
+      const kutipan = kutipanInput.value.trim();
+      const rating = Number(sliderInput.value);
+      if (!nama || !produk || !kutipan) return;
+      daftarUlasan.unshift({
+        id: "mine-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+        isMine: true,
+        nama,
+        produk,
+        rating,
+        kutipan,
+        status: "Ulasan Saya"
+      });
+      simpanUlasanKeStorage();
+      renderUlasan();
+      event.target.reset();
+      sliderInput.value = "4.5";
+      perbaruiSliderRating("4.5");
+      const track = document.getElementById("reviewsTrack");
+      if (track) {
+        track.scrollTo({ left: 0, behavior: "smooth" });
+      }
+    }
+    function siapkanPetaLokasi() {
+      const iframe = document.getElementById("lokasiMapIframe");
+      const label = document.getElementById("koordinatLabel");
+      const gmapsLink = document.getElementById("linkGoogleMaps");
+      const amapsLink = document.getElementById("linkAppleMaps");
+      if (iframe) {
+        iframe.src = `https://maps.google.com/maps?q=${LAT_RUMAH},${LNG_RUMAH}&z=17&output=embed`;
+      }
+      if (label) {
+        label.textContent = `Koordinat: ${LAT_RUMAH}, ${LNG_RUMAH}`;
+      }
+      if (gmapsLink) {
+        gmapsLink.href = `https://www.google.com/maps/search/?api=1&query=${LAT_RUMAH},${LNG_RUMAH}`;
+      }
+      if (amapsLink) {
+        amapsLink.href = `https://maps.apple.com/?ll=${LAT_RUMAH},${LNG_RUMAH}&q=${encodeURIComponent(LABEL_LOKASI)}`;
+      }
+    }
+    function bukaPilihanPeta() {
+      siapkanPetaLokasi();
+      document.getElementById("modalTitle").textContent = "Pilih Aplikasi Peta";
+      tampilkanViewModal("map");
+      document.getElementById("orderModalBackdrop").classList.add("show");
+    }
+    function perbaruiBadgePesanan() {
+      const badge = document.getElementById("orderCountBadge");
+      if (badge) {
+        badge.textContent = String(daftarPesananSaya.length);
+      }
+    }
+    function buatTeksStruk(data) {
+      return (
+        `=== STRUK PESANAN RONA FLORIST ===\n` +
+        `No. Pesanan : ${data.noOrder}\n` +
+        `Tanggal Cetak: ${data.waktuCetak}\n` +
+        `----------------------------------\n` +
+        `Rangkaian : ${data.produk}\n` +
+        `Ukuran : ${data.ukuran || "Standard"}\n` +
+        `Estimasi : ${data.harga}\n` +
+        `Pemesan : ${data.nama}\n` +
+        `No. WA : ${data.waPemesan}\n` +
+        `Pengambilan : ${data.pengambilan}\n` +
+        `Alamat/Lok : ${data.alamat}\n` +
+        `Jadwal : ${data.jadwal}\n` +
+        `Pembayaran : ${data.pembayaran}\n` +
+        `Ucapan/Ctt : ${data.catatan}\n` +
+        `----------------------------------\n` +
+        `Terima kasih telah memesan di Rona Florist.\n` +
+        `Kirim struk ini ke WA admin untuk konfirmasi & informasi selanjutnya.\n` +
+        `==================================`
+      );
+    }
+    function toggleKartu(cardEl) {
+      cardEl.classList.toggle("open");
+    }
+    function tampilkanViewModal(viewName) {
+      document.getElementById("orderFormView").style.display = viewName === "form" ? "block" : "none";
+      document.getElementById("receiptView").style.display = viewName === "receipt" ? "block" : "none";
+      document.getElementById("myOrdersView").style.display = viewName === "orders" ? "block" : "none";
+      document.getElementById("mapChoiceView").style.display = viewName === "map" ? "block" : "none";
+    }
+    function resetTampilanModalForm() {
+      document.getElementById("modalTitle").textContent = "Form Pemesanan";
+      const opsiAmbil = document.querySelector('#opsiPengambilan option[value="Ambil Langsung"]');
+      if (opsiAmbil) {
+        opsiAmbil.textContent = `Ambil Langsung (${ALAMAT_WORKSHOP})`;
+      }
+      ukuranAktif = "Standard";
+      document.querySelectorAll(".size-option-btn").forEach((el) => {
+        el.classList.toggle("active", el.getAttribute("data-ukuran") === "Standard");
+      });
+      tampilkanViewModal("form");
+      toggleAlamatField();
+      toggleDetailPembayaran();
+      perbaruiRingkasanEstimasi();
+    }
+    function bukaFormPesanan(event, btnEl) {
+      event.stopPropagation();
+      const cardEl = btnEl.closest(".flower-card");
+      produkAktif.nama = cardEl.getAttribute("data-produk");
+      produkAktif.harga = cardEl.getAttribute("data-harga");
+      document.getElementById("modalProdukNama").textContent = produkAktif.nama;
+      document.getElementById("modalProdukHarga").textContent = produkAktif.harga;
+      resetTampilanModalForm();
+      document.getElementById("orderModalBackdrop").classList.add("show");
+    }
+    function bukaFormPesananDenganNama(namaProduk, hargaProduk) {
+      produkAktif.nama = namaProduk;
+      produkAktif.harga = hargaProduk;
+      document.getElementById("modalProdukNama").textContent = produkAktif.nama;
+      document.getElementById("modalProdukHarga").textContent = produkAktif.harga;
+      resetTampilanModalForm();
+      document.getElementById("orderModalBackdrop").classList.add("show");
+    }
+    function renderDaftarPesananSaya() {
+      const container = document.getElementById("myOrdersList");
+      if (!daftarPesananSaya.length) {
+        container.innerHTML = `<div class="empty-orders-box">Belum ada pesanan.</div>`;
+        return;
+      }
+      container.innerHTML = daftarPesananSaya.map((item, idx) => `
+        <div class="saved-order-card">
+          <div class="saved-order-top">
+            <div class="saved-order-title">${item.produk}</div>
+            <span class="saved-order-code">${item.noOrder}</span>
+          </div>
+          <div class="saved-order-meta">
+            Pemesan: <strong>${item.nama}</strong> • Ukuran: <strong>${item.ukuran || "Standard"}</strong> • ${item.harga}<br>
+            ${item.pengambilan} • Jadwal: ${item.jadwal}<br>
+            Pembayaran: ${item.pembayaran}
+          </div>
+          <div class="saved-order-actions">
+            <button type="button" class="btn btn-dark" onclick="lihatStrukDariDaftar(${idx})">Lihat Struk</button>
+            <button type="button" class="btn btn-outline" onclick="downloadStrukDariDaftar(${idx})">Download Struk</button>
+            <button type="button" class="btn-hapus-pesanan" onclick="hapusPesananSaya(${idx})">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+    function hapusPesananSaya(index) {
+      if (index < 0 || index >= daftarPesananSaya.length) return;
+      daftarPesananSaya.splice(index, 1);
+      simpanPesananKeStorage();
+      perbaruiBadgePesanan();
+      renderDaftarPesananSaya();
+    }
+    function bukaPesananSaya() {
+      document.getElementById("modalTitle").textContent = "Pesanan Saya";
+      renderDaftarPesananSaya();
+      tampilkanViewModal("orders");
+      document.getElementById("orderModalBackdrop").classList.add("show");
+    }
+    function terapkanDataStrukKeTampilan(data) {
+      noOrderTerakhir = data.noOrder;
+      dataStrukTerakhir = data;
+      teksStrukTerakhir = buatTeksStruk(data);
+      document.getElementById("strukMeta").textContent = `Dicetak: ${data.waktuCetak}`;
+      document.getElementById("strukNoOrder").textContent = data.noOrder;
+      document.getElementById("strukProduk").textContent = data.produk;
+      document.getElementById("strukUkuran").textContent = data.ukuran || "Standard";
+      document.getElementById("strukHarga").textContent = data.harga;
+      document.getElementById("strukNama").textContent = data.nama;
+      document.getElementById("strukWaPemesan").textContent = data.waPemesan;
+      document.getElementById("strukPengambilan").textContent = data.pengambilan;
+      document.getElementById("strukAlamat").textContent = data.alamat;
+      document.getElementById("strukJadwal").textContent = data.jadwal;
+      document.getElementById("strukPembayaran").textContent = data.pembayaran;
+      document.getElementById("strukCatatan").textContent = data.catatan;
+      document.getElementById("modalTitle").textContent = "Struk Pesanan";
+      tampilkanViewModal("receipt");
+    }
+    function lihatStrukDariDaftar(index) {
+      const item = daftarPesananSaya[index];
+      if (!item) return;
+      terapkanDataStrukKeTampilan(item);
+    }
+    function downloadStrukDariDaftar(index) {
+      const item = daftarPesananSaya[index];
+      if (!item) return;
+      const canvas = gambarStrukKeCanvas(item);
+      const namaFile = `struk-${(item.noOrder || "rona-florist").toLowerCase()}.png`;
+      const link = document.createElement("a");
+      link.download = namaFile;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    function tutupFormPesanan() {
+      document.getElementById("orderModalBackdrop").classList.remove("show");
+    }
+    function kembaliKeBeranda() {
+      document.getElementById("orderForm").reset();
+      tutupFormPesanan();
+      const berandaEl = document.getElementById("beranda");
+      if (berandaEl) {
+        berandaEl.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    function tutupModalLuar(event, backdropId) {
+      if (event.target.id === backdropId) {
+        event.target.classList.remove("show");
+      }
+    }
+    function perbesarQris(srcQris) {
+      document.getElementById("galleryModalTitle").textContent = "QRIS RONA FLORIST";
+      document.getElementById("galleryPreviewImg").src = srcQris;
+      document.getElementById("galleryPreviewImg").alt = "QRIS Rona Florist";
+      document.getElementById("galleryPreviewCaption").textContent = "Arahkan kamera atau aplikasi pembayaran ke kode QR untuk melakukan scan.";
+      document.getElementById("galleryModalBackdrop").classList.add("show");
+    }
+    function toggleAlamatField() {
+      const opsi = document.getElementById("opsiPengambilan").value;
+      const alamatGroup = document.getElementById("alamatGroup");
+      const alamatInput = document.getElementById("alamatKirim");
+      if (opsi === "Diantar") {
+        alamatGroup.style.display = "block";
+        alamatInput.required = true;
+      } else {
+        alamatGroup.style.display = "none";
+        alamatInput.required = false;
+      }
+    }
+    function toggleDetailPembayaran() {
+      const metode = document.getElementById("metodeBayar").value;
+      const bankGroup = document.getElementById("pilihanBankGroup");
+      const detailBox = document.getElementById("paymentDetailBox");
+      if (metode === "QRIS") {
+        bankGroup.style.display = "none";
+        detailBox.style.display = "block";
+        detailBox.innerHTML =
+          `<span class="qris-badge">QRIS RONA FLORIST</span>` +
+          `<div><strong>Merchant:</strong> RONA FLORIST</div>` +
+          `<img class="qris-preview" src="galeri/qris-rona.jpg" alt="QRIS Rona Florist" onclick="perbesarQris(this.src)" />` +
+          `<button type="button" class="btn btn-outline" style="width:100%;margin-bottom:8px;" onclick="perbesarQris('galeri/qris-rona.jpg')">Perbesar Gambar QRIS</button>` +
+          `<div class="bank-info-line">Scan kode QRIS RONA FLORIST (aplikasi lain juga bisa bayar lewat QRIS ini). Konfirmasi total + ongkir bila diantar dengan admin via WhatsApp.</div>`;
+      } else if (metode === "Transfer Bank") {
+        bankGroup.style.display = "block";
+        detailBox.style.display = "block";
+        updateInfoBank();
+      } else {
+        bankGroup.style.display = "none";
+        detailBox.style.display = "block";
+        detailBox.innerHTML =
+          `<div><strong>Bayar di Workshop</strong></div>` +
+          `<div class="bank-info-line">Pembayaran dilakukan langsung saat mengambil pesanan di workshop Rona Florist (${ALAMAT_WORKSHOP}) sesuai jadwal yang disepakati.</div>`;
+      }
+    }
+    function updateInfoBank() {
+      const bank = document.getElementById("pilihanBank").value;
+      const dataBank = DAFTAR_BANK[bank] || { norek: "081779280016", an: "Rona Florist" };
+      const detailBox = document.getElementById("paymentDetailBox");
+      detailBox.innerHTML =
+        `<div><strong>Transfer ${bank}</strong></div>` +
+        `<div class="bank-info-line">` +
+        `No. Rekening / Tujuan: <strong>${dataBank.norek}</strong><br>` +
+        `Atas Nama: <strong>${dataBank.an}</strong><br>` +
+        `<small>Konfirmasi nominal akhir (termasuk ongkir bila diantar) dengan admin sebelum transfer.</small>` +
+        `</div>`;
+    }
+    function tampilkanStrukOtomatis(event) {
+      event.preventDefault();
+      const nama = document.getElementById("namaPemesan").value.trim();
+      const waPemesanRaw = document.getElementById("noWaPemesan").value.trim();
+      const pengambilan = document.getElementById("opsiPengambilan").value;
+      const alamat = pengambilan === "Diantar"
+        ? document.getElementById("alamatKirim").value.trim()
+        : `Ambil Langsung — ${ALAMAT_WORKSHOP}`;
+      const jadwal = document.getElementById("jadwalKirim").value.trim();
+      const metode = document.getElementById("metodeBayar").value;
+      const bank = document.getElementById("pilihanBank").value;
+      const catatan = document.getElementById("catatanUcapan").value.trim() || "-";
+      let detailMetode = metode;
+      if (metode === "QRIS") {
+        detailMetode = "QRIS (RONA FLORIST)";
+      } else if (metode === "Transfer Bank") {
+        const b = DAFTAR_BANK[bank] || { norek: "081779280016" };
+        detailMetode = `Transfer Bank - ${bank} (${b.norek})`;
+      }
+      const infoEstimasi = hitungEstimasiPesanan(produkAktif.harga, pengambilan, ukuranAktif);
+      const hargaStruk = pengambilan === "Diantar"
+        ? `${infoEstimasi.hargaDasarLabel} (Ongkir: ${infoEstimasi.ongkirLabel})`
+        : `${infoEstimasi.hargaDasarLabel} (Ongkir: Rp 0)`;
+      const sekarang = new Date();
+      const orderId = "RF-" + sekarang.getFullYear().toString().slice(-2) +
+        String(sekarang.getMonth() + 1).padStart(2, "0") +
+        String(sekarang.getDate()).padStart(2, "0") + "-" +
+        String(sekarang.getHours()).padStart(2, "0") +
+        String(sekarang.getMinutes()).padStart(2, "0") +
+        String(sekarang.getSeconds()).padStart(2, "0");
+      const waktuCetak = sekarang.toLocaleString("id-ID", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      const dataStruk = {
+        noOrder: orderId,
+        waktuCetak,
+        produk: produkAktif.nama,
+        ukuran: infoEstimasi.ukuranLabel,
+        harga: hargaStruk,
+        nama,
+        waPemesan: waPemesanRaw || "-",
+        pengambilan,
+        alamat,
+        jadwal,
+        pembayaran: detailMetode,
+        catatan
+      };
+      daftarPesananSaya.unshift(dataStruk);
+      simpanPesananKeStorage();
+      perbaruiBadgePesanan();
+      terapkanDataStrukKeTampilan(dataStruk);
+    }
+    function bungkusTeksCanvas(ctx, teks, maxWidth) {
+      const kataList = String(teks || "-").split(/\s+/);
+      const barisList = [];
+      let barisAktif = "";
+      for (const kata of kataList) {
+        const kandidat = barisAktif ? `${barisAktif} ${kata}` : kata;
+        if (ctx.measureText(kandidat).width <= maxWidth) {
+          barisAktif = kandidat;
+        } else {
+          if (barisAktif) barisList.push(barisAktif);
+          barisAktif = kata;
+        }
+      }
+      if (barisAktif) barisList.push(barisAktif);
+      return barisList.length ? barisList : ["-"];
+    }
+    function gambarStrukKeCanvas(data) {
+      const width = 760;
+      const padX = 56;
+      const contentWidth = width - padX * 2;
+      const labelWidth = 210;
+      const valueMaxWidth = contentWidth - labelWidth - 16;
+      const tempCanvas = document.createElement("canvas");
+      const tempCtx = tempCanvas.getContext("2d");
+      tempCtx.font = '600 22px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      const rows = [
+        { label: "No. Pesanan", value: data.noOrder, bold: true },
+        { label: "Rangkaian", value: data.produk, bold: true },
+        { label: "Ukuran", value: data.ukuran || "Standard", bold: true },
+        { label: "Estimasi Harga", value: data.harga, bold: false },
+        { label: "Pemesan", value: data.nama, bold: false },
+        { label: "No. WA Pemesan", value: data.waPemesan, bold: false },
+        { label: "Pengambilan", value: data.pengambilan, bold: true },
+        { label: "Alamat / Lokasi", value: data.alamat, bold: false },
+        { label: "Jadwal", value: data.jadwal, bold: false },
+        { label: "Pembayaran", value: data.pembayaran, bold: true }
+      ];
+      let rowsHeight = 0;
+      const preparedRows = rows.map((r) => {
+        const lines = bungkusTeksCanvas(tempCtx, r.value, valueMaxWidth);
+        const h = Math.max(44, lines.length * 30 + 16);
+        rowsHeight += h;
+        return { ...r, lines, h };
+      });
+      const catatanLines = bungkusTeksCanvas(tempCtx, data.catatan, contentWidth - 40);
+      const catatanBoxHeight = catatanLines.length * 28 + 56;
+      const height = 220 + rowsHeight + catatanBoxHeight + 170;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#fffbf8";
+      ctx.fillRect(0, 0, width, height);
+      ctx.strokeStyle = "#b98f79";
+      ctx.lineWidth = 3;
+      ctx.setLineDash([10, 8]);
+      ctx.strokeRect(22, 22, width - 44, height - 44);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#231e1b";
+      ctx.textAlign = "center";
+      ctx.font = '600 34px "Playfair Display", Georgia, serif';
+      ctx.fillText("STRUK PESANAN — RONA FLORIST", width / 2, 86);
+      ctx.fillStyle = "#5c4d44";
+      ctx.font = '400 20px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.fillText(`Dicetak: ${data.waktuCetak}`, width / 2, 122);
+      ctx.strokeStyle = "#d6b3a0";
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 6]);
+      ctx.beginPath();
+      ctx.moveTo(padX, 146);
+      ctx.lineTo(width - padX, 146);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      let y = 186;
+      for (const item of preparedRows) {
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#5c4d44";
+        ctx.font = '500 22px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+        ctx.fillText(item.label, padX, y);
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#231e1b";
+        ctx.font = item.bold ? '700 22px "Plus Jakarta Sans", "Segoe UI", sans-serif' : '500 22px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+        item.lines.forEach((line, idx) => {
+          ctx.fillText(line, width - padX, y + idx * 30);
+        });
+        y += item.h;
+      }
+      y += 8;
+      ctx.fillStyle = "#fdf6f1";
+      ctx.fillRect(padX, y, contentWidth, catatanBoxHeight);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#231e1b";
+      ctx.font = '700 20px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.fillText("Ucapan / Catatan:", padX + 20, y + 32);
+      ctx.font = '400 20px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      catatanLines.forEach((line, idx) => {
+        ctx.fillText(line, padX + 20, y + 62 + idx * 28);
+      });
+      y += catatanBoxHeight + 34;
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#231e1b";
+      ctx.font = '700 21px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.fillText("Terima kasih telah memesan di Rona Florist!", width / 2, y);
+      ctx.fillStyle = "#5c4d44";
+      ctx.font = '400 18px "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.fillText("Kirim struk ke WA admin untuk konfirmasi & informasi selanjutnya.", width / 2, y + 32);
+      return canvas;
+    }
+    function downloadStruk() {
+      if (!dataStrukTerakhir) return;
+      const canvas = gambarStrukKeCanvas(dataStrukTerakhir);
+      const namaFile = `struk-${(noOrderTerakhir || "rona-florist").toLowerCase()}.png`;
+      const link = document.createElement("a");
+      link.download = namaFile;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    function kirimStrukKeWaToko() {
+      if (!teksStrukTerakhir) return;
+      const urlWa = `https://wa.me/${WA_TOKO}?text=${encodeURIComponent(teksStrukTerakhir)}`;
+      window.open(urlWa, "_blank", "noopener,noreferrer");
+    }
+    function bukaPreviewGaleri(itemEl) {
+      const imgEl = itemEl.querySelector("img");
+      const judul = itemEl.getAttribute("data-judul") || imgEl.alt || "Foto Galeri";
+      const ket = itemEl.getAttribute("data-ket") || "";
+      document.getElementById("galleryModalTitle").textContent = judul;
+      document.getElementById("galleryPreviewImg").src = imgEl.getAttribute("src");
+      document.getElementById("galleryPreviewImg").alt = judul;
+      document.getElementById("galleryPreviewCaption").textContent = ket;
+      document.getElementById("galleryModalBackdrop").classList.add("show");
+    }
+    function tutupPreviewGaleri() {
+      document.getElementById("galleryModalBackdrop").classList.remove("show");
+    }
+    function pesanDariGaleri() {
+      const judul = document.getElementById("galleryModalTitle").textContent;
+      tutupPreviewGaleri();
+      bukaFormPesananDenganNama(`Custom / Mirip ${judul}`, "Sesuai ukuran & request");
+    }
+    function filterKategori(kat, btn) {
+      document.querySelectorAll(".tab-btn").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".flower-card").forEach((card) => {
+        card.style.display = card.getAttribute("data-kat") === kat ? "flex" : "none";
+      });
+    }
+
+    isiPilihanMenuUlasan();
+    renderUlasan();
+    perbaruiBadgePesanan();
+    siapkanPetaLokasi();
+  </script>
+</body>
+</html>
